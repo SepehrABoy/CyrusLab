@@ -5,10 +5,12 @@
 
 int main()
 {
-	AssetID ad;
-	ad.Set(512);
+	AssetID asd;
 
-	std::cout << "the value is: " << ad.Get();
+	uint32_t number = 14;
+	asd.ChangeNum(40, number);
+
+	std::cout << number;
 
 	return 0;
 }

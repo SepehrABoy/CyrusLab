@@ -1,5 +1,6 @@
 #include "AssetID.h"
 
+#include <iostream>
 
 bool AssetID::Set(std::uint32_t newValue)
 {
@@ -25,4 +26,9 @@ bool AssetID::IsValid() const
 AssetID::AssetID(uint32_t initialValue)
 {
 	Set(initialValue);
+}
+
+void AssetID::ChangeNum(uint32_t newNum, uint32_t& num)
+{
+	num = newNum;
 }
