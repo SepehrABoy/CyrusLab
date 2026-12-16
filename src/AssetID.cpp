@@ -16,11 +16,18 @@ std::uint32_t AssetID::Get() const
 	return value;
 }
 
-bool AssetID::IsValid() const
+//bool AssetID::IsValid() const
+//{
+//	if (value <= 0 || value > max24)
+//		return false;
+//	return true;
+//}
+
+static bool AssetID::IsValid(std::uint32_t candidate)
 {
-	if (value <= 0 || value > max24)
-		return false;
-	return true;
+	if (candidate <= 0 || candidate > max24)
+				return false;
+			return true;
 }
 
 AssetID::AssetID(uint32_t initialValue)
