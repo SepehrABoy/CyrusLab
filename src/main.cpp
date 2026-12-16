@@ -3,11 +3,11 @@
 #include <iostream>
 
 
-
 int main()
 {
-	AssetID::Set(5454);
+	AssetID samAltman(512);
 
+	std::cout << "the value is: " << samAltman.Get();
 
 	return 0;
 }

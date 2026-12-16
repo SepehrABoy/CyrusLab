@@ -21,3 +21,8 @@ bool AssetID::IsValid() const
 		return false;
 	return true;
 }
+
+AssetID::AssetID(uint32_t initialValue)
+{
+	Set(initialValue);
+}
