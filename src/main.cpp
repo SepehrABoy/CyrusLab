@@ -5,9 +5,10 @@
 
 int main()
 {
-	AssetID samAltman(512);
+	AssetID ad;
+	ad.Set(512);
 
-	std::cout << "the value is: " << samAltman.Get();
+	std::cout << "the value is: " << ad.Get();
 
 	return 0;
 }

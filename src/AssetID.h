@@ -9,7 +9,7 @@ public:
     std::uint32_t Get() const;
     bool IsValid() const;
 
-    //AssetID() = default;
+    AssetID() = default;
     explicit AssetID(std::uint32_t initialValue);
 
 private:
