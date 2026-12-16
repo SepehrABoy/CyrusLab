@@ -9,7 +9,7 @@ public:
     std::uint32_t Get() const;
     bool IsValid() const;
 
-    void ChangeNum(uint32_t newNum, uint32_t& num);
+    void ChangeNum(uint32_t newNum, uint32_t* num);
     AssetID() = default;
     explicit AssetID(std::uint32_t initialValue);
 

@@ -28,7 +28,7 @@ AssetID::AssetID(uint32_t initialValue)
 	Set(initialValue);
 }
 
-void AssetID::ChangeNum(uint32_t newNum, uint32_t& num)
+void AssetID::ChangeNum(uint32_t newNum, uint32_t* num)
 {
-	num = newNum;
+	*num = newNum;
 }
