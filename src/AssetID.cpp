@@ -27,3 +27,29 @@ AssetID::AssetID(uint32_t initialValue)
 {
 	Set(initialValue);
 }
+
+
+// player
+uint8_t player::takeDamge(uint8_t amount)
+{
+	return health -= amount / def;
+}
+
+uint8_t player::getHealth() const
+{
+	return health;
+}
+
+bool player::isAlive() const
+{
+	if (health > 0)
+		return true;
+	return false;
+}
+
+bool player::levelUp()
+{
+	if (level > 60)
+		return false;
+	level++;
+}
