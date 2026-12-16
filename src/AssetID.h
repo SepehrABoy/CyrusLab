@@ -7,7 +7,8 @@ class AssetID
 public:
     bool Set(std::uint32_t newValue);
     std::uint32_t Get() const;
-    static bool IsValid();
+    static bool IsValueValid(std::uint32_t candidate);
+    bool IsValid();
 
     AssetID() = default;
     explicit AssetID(std::uint32_t initialValue);
