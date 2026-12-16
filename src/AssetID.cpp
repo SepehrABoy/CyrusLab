@@ -32,6 +32,9 @@ AssetID::AssetID(uint32_t initialValue)
 // player
 uint8_t player::takeDamge(uint8_t amount)
 {
+	short currentHP = health - amount / def;
+	if (currentHP <= 0)
+		return 0;
 	return health -= amount / def;
 }
 
@@ -49,7 +52,8 @@ bool player::isAlive() const
 
 bool player::levelUp()
 {
-	if (level > 60)
+	if (level >= 60)
 		return false;
 	level++;
+	return true;
 }
