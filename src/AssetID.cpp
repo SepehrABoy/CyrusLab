@@ -34,7 +34,10 @@ uint8_t player::takeDamge(uint8_t amount)
 {
 	short currentHP = health - amount / def;
 	if (currentHP <= 0)
+	{
+		health = 0;
 		return 0;
+	}
 	return health -= amount / def;
 }
 
@@ -45,9 +48,7 @@ uint8_t player::getHealth() const
 
 bool player::isAlive() const
 {
-	if (health > 0)
-		return true;
-	return false;
+	return health > 0;
 }
 
 bool player::levelUp()
