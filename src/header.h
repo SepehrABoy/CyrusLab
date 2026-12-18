@@ -32,7 +32,7 @@ public:
 	//
 	DynamicArray& operator=(DynamicArray&& other) noexcept
 	{
-	    data = nullptr;
+		delete[] data;
 	    size = 0;
 
 		data = other.data;
