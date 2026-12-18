@@ -11,7 +11,7 @@ public:
 	//create
 	DynamicArray(std::size_t count)
 	{
-		data = new int[count];
+		data = new int[count] {};
 		size = count;
 	}
 
@@ -47,6 +47,11 @@ public:
 		return *this;
 	}
 
+
+	int& operator[](std::size_t index)
+	{
+		return data[index];
+	}
 
 	//copy
 	DynamicArray(const DynamicArray& other) : data(new int[other.size]), size(other.size)

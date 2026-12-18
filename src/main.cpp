@@ -6,13 +6,12 @@
 
 int main()
 {
-	DynamicArray array1(1000);
-	DynamicArray array2(2000);
+	DynamicArray array1(5);
 
-	array2 = std::move(array1);
+	array1[2] = 5;
 
-
-	std::cout << "Output: \n Array1 length is: " << array1.GetSize() << "\n Array2 length is: " << array2.GetSize();
+	for (std::size_t i = 0; i < array1.GetSize(); i++)
+		std::cout << array1[i] <<"\n";
 
 	return 0;
 }
