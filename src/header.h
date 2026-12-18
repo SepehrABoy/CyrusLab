@@ -48,6 +48,16 @@ public:
 	}
 
 
+	//copy
+	DynamicArray(DynamicArray&& other)
+	{
+		data = other.data;
+		size = other.size;
+	}
+
+
+
+	//////////////////////////////////////
 	std::size_t GetSize()
 	{
 		return size;
