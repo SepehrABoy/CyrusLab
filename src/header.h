@@ -2,13 +2,11 @@
 
 #include <cstdint>
 #include <utility>
-
+#include <cstddef>
 
 class DynamicArray
 {
 public:
-	int* data;
-	std::size_t size;
 
 	//create
 	DynamicArray(std::size_t count)
@@ -24,13 +22,19 @@ public:
 	}
 
 	//move
-	DynamicArray(DynamicArray&& other)
+	DynamicArray(DynamicArray&& other) noexcept : data(other.data), size(other.size)
 	{
-		data = other.data;
-		size = other.size;
-
 		other.data = nullptr;
 		other.size = 0;
 	}
+
+
+	std::size_t GetSize() {
+		return size;
+	}
 	
+
+private:
+	int* data;
+	std::size_t size;
 };
