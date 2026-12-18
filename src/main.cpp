@@ -6,7 +6,7 @@
 
 int main()
 {
-	DynamicArray array1(5);
+	DynamicArray array1(101);
 
 	array1[2] = 5;
 
