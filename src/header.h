@@ -29,6 +29,14 @@ public:
 	}
 
 
+	//
+	DynamicArray& operator=(DynamicArray&& other) noexcept
+	{
+		data = other.data;
+		size = other.size;
+	}
+
+
 	std::size_t GetSize() {
 		return size;
 	}
