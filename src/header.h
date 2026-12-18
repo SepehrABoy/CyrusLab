@@ -32,6 +32,9 @@ public:
 	//
 	DynamicArray& operator=(DynamicArray&& other) noexcept
 	{
+		if (this == &other)
+			return *this;
+
 		delete[] data;
 	    size = 0;
 
