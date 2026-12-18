@@ -11,7 +11,7 @@ public:
 	//create
 	DynamicArray(std::size_t count)
 	{
-		data = new int[count] {};
+		data = new int[count];
 		size = count;
 	}
 
