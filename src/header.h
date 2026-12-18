@@ -61,6 +61,14 @@ public:
 	}
 
 
+	//copy assignment
+	DynamicArray& operator=(const DynamicArray& other)
+	{
+		for (std::size_t i = 0; i < this->size; i++)
+			this->data[i] = other.data[i];
+		this->size = other.size;
+	}
+
 
 	//////////////////////////////////////
 	std::size_t GetSize() const
