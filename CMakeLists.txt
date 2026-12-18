@@ -7,5 +7,5 @@ set(CMAKE_CXX_STANDARD_REQUIRED ON)
 
 add_executable(CyrusLab
     src/main.cpp
-    src/AssetID.cpp
+    "src/source.cpp"
 )
