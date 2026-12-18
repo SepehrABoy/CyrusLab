@@ -32,15 +32,24 @@ public:
 	//
 	DynamicArray& operator=(DynamicArray&& other) noexcept
 	{
+	    data = nullptr;
+	    size = 0;
+
 		data = other.data;
 		size = other.size;
+
+		other.data = nullptr;
+		other.size = 0;
+
+		return *this;
 	}
 
 
-	std::size_t GetSize() {
+	std::size_t GetSize()
+	{
 		return size;
 	}
-	
+
 
 private:
 	int* data;
