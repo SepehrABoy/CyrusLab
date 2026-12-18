@@ -67,6 +67,7 @@ public:
 		for (std::size_t i = 0; i < this->size; i++)
 			this->data[i] = other.data[i];
 		this->size = other.size;
+		return *this;
 	}
 
 

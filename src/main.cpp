@@ -7,11 +7,13 @@
 int main()
 {
 	DynamicArray array1(101);
+	DynamicArray array2(101);
+	array2[0] = 12;
+	array1 = array2;
 
-	array1[2] = 5;
 
-	for (std::size_t i = 0; i < array1.GetSize(); i++)
-		std::cout << array1[i] <<"\n";
+	for (std::size_t i = 0; i < array2.GetSize(); i++)
+		std::cout << array2[i] <<"\n";
 
 	return 0;
 }
