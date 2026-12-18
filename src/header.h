@@ -49,16 +49,16 @@ public:
 
 
 	//copy
-	DynamicArray(DynamicArray&& other)
+	DynamicArray(const DynamicArray& other) : data(new int[other.size]), size(other.size)
 	{
-		data = other.data;
-		size = other.size;
+		for (std::size_t i = 0; i < size; i++)
+			data[i] = other.data[i];
 	}
 
 
 
 	//////////////////////////////////////
-	std::size_t GetSize()
+	std::size_t GetSize() const
 	{
 		return size;
 	}
