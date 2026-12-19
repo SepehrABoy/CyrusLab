@@ -4,11 +4,13 @@
 #include <utility>
 #include <cstddef>
 
-class Vector3
+struct Vector3
 {
-public:
-	Vector3 operator+(Vector3& other)
-	{
+	float x;
+	float y;
+	float z;
 
+	Vector3(float x, float y, float z)
+	{
 	}
 };
