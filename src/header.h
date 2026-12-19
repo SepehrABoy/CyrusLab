@@ -64,11 +64,16 @@ public:
 	//copy assignment
 	DynamicArray& operator=(const DynamicArray& other)
 	{
-		for (std::size_t i = 0; i < this->size; i++)
-			if (other.data[i])
-				this->data[i] = other.data[i];
+		if (this == &other)
+			return *this;
+
+		for (std::size_t i = 0; i < size; i++)
+		{
+			if (i < other.size)
+				data[i] = other.data[i];
 			else
-				this->data[i] = 0;
+				data[i] = 0;
+		}
 
 		return *this;
 	}
