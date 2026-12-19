@@ -34,4 +34,18 @@ struct Vector3
 	{
 		return Vector3(this->x * value, this->y * value, this->z * value);
 	}
+
+	bool operator==(Vector3& other) const
+	{
+		return this->x == other.x && this->y == other.y && this->z == other.z;
+	}
+
+	float Distance(Vector3& other) const
+	{
+		float dx = this->x - other.x * this->x - other.x;
+		float dy = this->y - other.y * this->y - other.y;
+		float dz = this->z - other.z * this->z - other.z;
+
+		return sqrt(dz + sqrt(dx + dy));
+	}
 };
