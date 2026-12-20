@@ -13,12 +13,17 @@ class FixedArr
 private:
 	Type data[size]{};
 
+	bool CheckBound(std::ptrdiff_t index)
+	{
+		return index >= static_cast<std::ptrdiff_t>(size) || index < -static_cast<std::ptrdiff_t>(size);
+	}
+
 public:
 
 	Type& operator[](const std::ptrdiff_t index)
 	{
-		if (index >= static_cast<std::ptrdiff_t>(size) || index < -static_cast<std::ptrdiff_t>(size))
-			throw std::out_of_range("index of range.")
+		if (CheckBound(index))
+			throw std::out_of_range("index of range.");
 
 		if (index < 0)
 			return data[size + index];
@@ -27,8 +32,8 @@ public:
 	}
 	const Type& operator[](const std::ptrdiff_t index) const
 	{
-		if (index >= static_cast<std::ptrdiff_t>(size) || index < -static_cast<std::ptrdiff_t>(size))
-			throw std::out_of_range("index of range.")
+		if (CheckBound(index))
+			throw std::out_of_range("index of range.");
 
 		if (index < 0)
 			return data[size + index];
@@ -41,5 +46,10 @@ public:
 	{
 		for (std::size_t i = 0; i < size; i++)
 			data[i] = value;
+	}
+
+	std::size_t GetSize()
+	{
+		return size;
 	}
 };

@@ -9,8 +9,11 @@ int main()
 	FixedArr<int, 5> arr;
 
 	arr[2] = 13231;
+	arr[0] = 555;
+	arr[-2] = 30;
 
-	std::cout << arr[2];
+	for (std::size_t i = 0; i < arr.GetSize(); i++)
+		std::cout << arr[i] << '\n';
 
 	return 0;
 }
