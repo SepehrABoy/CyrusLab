@@ -5,7 +5,7 @@
 #include <cmath>
 #include <cstddef>
 
-template<typename Type1, typename Type2>
+template<typename Type1, typename Type2 = int>
 
 class Pair
 {
