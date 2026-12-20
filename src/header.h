@@ -2,6 +2,7 @@
 
 #include <cstdint>
 #include <utility>
+#include <cmath>
 #include <cstddef>
 
 struct Vector3
@@ -46,6 +47,6 @@ struct Vector3
 		float dy = this->y - other.y * this->y - other.y;
 		float dz = this->z - other.z * this->z - other.z;
 
-		return sqrt(dz + sqrt(dx + dy));
+		return sqrt(dz + dx + dy);
 	}
 };
