@@ -25,4 +25,13 @@ public:
 	{
 		return value2;
 	}
+
+	void SetFirst(Type1& value)
+	{
+		value1 = value;
+	}
+	void SetSecond(Type2& value)
+	{
+		value2 = value;
+	}
 };
