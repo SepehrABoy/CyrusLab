@@ -5,9 +5,9 @@
 #include <cmath>
 #include <cstddef>
 
-template<typename Type>
+template<typename Type1, typename Type2>
 
-Type add(Type a, Type b)
+auto add(Type1 a, Type2 b)
 {
 	return a + b;
 }
