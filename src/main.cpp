@@ -6,7 +6,8 @@
 
 int main()
 {
-
+	std::cout << add(5.5, 5.5);
+	//std::cout << add(10, 5.5);
 
 	return 0;
 }
