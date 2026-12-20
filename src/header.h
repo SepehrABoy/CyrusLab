@@ -4,6 +4,7 @@
 #include <utility>
 #include <cmath>
 #include <cstddef>
+#include <stdexcept>
 
 template<typename Type, std::size_t size>
 
@@ -14,20 +15,27 @@ private:
 
 public:
 
-	Type& operator[](const int index)
+	Type& operator[](const std::ptrdiff_t index)
 	{
-		if (std::abs(index) >= size)
-			return;//error
+		if (index >= static_cast<std::ptrdiff_t>(size) || index < -static_cast<std::ptrdiff_t>(size))
+			throw std::out_of_range("index of range.")
 
 		if (index < 0)
 			return data[size + index];
 		else
 			return data[index];
 	}
-	//const Type& operator[](const int index) const
-	//{
-	//	return data[index];
-	//}
+	const Type& operator[](const std::ptrdiff_t index) const
+	{
+		if (index >= static_cast<std::ptrdiff_t>(size) || index < -static_cast<std::ptrdiff_t>(size))
+			throw std::out_of_range("index of range.")
+
+		if (index < 0)
+			return data[size + index];
+		else
+			return data[index];
+	}
+	
 
 	void fill(const Type& value)
 	{
