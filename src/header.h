@@ -7,7 +7,18 @@
 
 template<typename Type1, typename Type2>
 
-auto add(Type1 a, Type2 b)
+class Pair
 {
-	return a + b;
-}
+private:
+	Type1 value1;
+	Type2 value2;
+
+public:
+	Pair(Type1 type1, Type2 type2) : value1(type1) value2(type2)
+	{ }
+
+	auto Get(short num) const
+	{
+		return num == 1 ? value1 : value2;
+	}
+};

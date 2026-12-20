@@ -6,9 +6,8 @@
 
 int main()
 {
-	std::cout << add(5.5, 5.5);
-	std::cout << '\n';
-	std::cout << add(10, 5.5);
+	Pair<int, float> player(12, 55,12);
+
 
 	return 0;
 }
