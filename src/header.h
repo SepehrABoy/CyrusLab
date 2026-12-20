@@ -13,7 +13,7 @@ class FixedArr
 private:
 	Type data[size]{};
 
-	bool CheckBound(std::ptrdiff_t index)
+	bool CheckBound(std::ptrdiff_t index) const
 	{
 		return index >= static_cast<std::ptrdiff_t>(size) || index < -static_cast<std::ptrdiff_t>(size);
 	}
@@ -48,8 +48,30 @@ public:
 			data[i] = value;
 	}
 
-	std::size_t GetSize()
+	std::size_t GetSize() const
 	{
 		return size;
+	}
+};
+
+
+///////////////////////////////////////////////
+template<typename type>
+class printType
+{
+public:
+	std::string GetType()
+	{
+		return "unknown";
+	}
+};
+
+template<>
+class printType<bool>
+{
+public:
+	std::string GetType()
+	{
+		return "Boolean";
 	}
 };

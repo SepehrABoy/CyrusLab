@@ -15,5 +15,6 @@ int main()
 	for (std::size_t i = 0; i < arr.GetSize(); i++)
 		std::cout << arr[i] << '\n';
 
+
 	return 0;
 }
