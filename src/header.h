@@ -14,11 +14,15 @@ private:
 	Type2 value2;
 
 public:
-	Pair(Type1 type1, Type2 type2) : value1(type1) value2(type2)
+	Pair(Type1 type1, Type2 type2) : value1(type1), value2(type2)
 	{ }
 
-	auto Get(short num) const
+	const Type1& GetFirst() const
 	{
-		return num == 1 ? value1 : value2;
+		return value1;
+	}
+	const Type2& GetSecond() const
+	{
+		return value2;
 	}
 };
