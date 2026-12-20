@@ -6,9 +6,9 @@
 
 int main()
 {
-	Pair<int, float> player(12, 55.12);
+	FixedArr<int, 5> arr;
 
-	std::cout << player.GetFirst();
+	std::cout << arr[2];
 
 	return 0;
 }

@@ -5,33 +5,26 @@
 #include <cmath>
 #include <cstddef>
 
-template<typename Type1, typename Type2 = int>
+template<typename Type, std::size_t size>
 
-class Pair
+class FixedArr
 {
 private:
-	Type1 value1;
-	Type2 value2;
+	Type data[size];
 
 public:
-	Pair(Type1 type1, Type2 type2) : value1(type1), value2(type2)
+
+	FixedArr(Type data) : data(data)
 	{ }
 
-	const Type1& GetFirst() const
+	Type operator[](const int index)
 	{
-		return value1;
-	}
-	const Type2& GetSecond() const
-	{
-		return value2;
+		return data[index];
 	}
 
-	void SetFirst(Type1& value)
+	void fill(Type& value)
 	{
-		value1 = value;
-	}
-	void SetSecond(Type2& value)
-	{
-		value2 = value;
+		for (std::size_t i = 0; i < size; i++)
+			data[i] = value;
 	}
 };
