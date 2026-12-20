@@ -16,8 +16,18 @@ public:
 
 	Type& operator[](const int index)
 	{
-		return data[index];
+		if (std::abs(index) >= size)
+			return;//error
+
+		if (index < 0)
+			return data[size + index];
+		else
+			return data[index];
 	}
+	//const Type& operator[](const int index) const
+	//{
+	//	return data[index];
+	//}
 
 	void fill(const Type& value)
 	{
